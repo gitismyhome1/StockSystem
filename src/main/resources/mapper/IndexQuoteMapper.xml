@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stock.modules.stock.mapper.IndexQuoteMapper">
+
+    <select id="selectLatestQuotes" resultType="com.stock.modules.stock.vo.IndexQuoteVO">
+        SELECT
+            i.index_name AS indexName,
+            i.index_code AS indexCode,
+            q.current_point AS currentPoint,
+            q.change_point AS changePoint,
+            q.change_percent AS changePercent,
+            q.turnover AS turnover,
+            q.open_point AS openPoint,
+            q.high_point AS highPoint,
+            q.low_point AS lowPoint,
+            q.previous_close AS previousClose,
+            q.quote_time AS quoteTime
+        FROM index_info i
+        INNER JOIN index_quote q ON i.index_code = q.index_code
+        WHERE (q.index_code, q.quote_time) IN (
+            SELECT index_code, MAX(quote_time) FROM index_quote GROUP BY index_code
+        )
+        AND i.status = 1
+        ORDER BY i.sort_order ASC
+    </select>
+
+    <select id="selectLatestByCode" resultType="com.stock.modules.stock.vo.IndexQuoteVO">
+        SELECT
+            i.index_name AS indexName,
+            i.index_code AS indexCode,
+            q.current_point AS currentPoint,
+            q.change_point AS changePoint,
+            q.change_percent AS changePercent,
+            q.turnover AS turnover,
+            q.open_point AS openPoint,
+            q.high_point AS highPoint,
+            q.low_point AS lowPoint,
+            q.previous_close AS previousClose,
+            q.quote_time AS quoteTime
+        FROM index_info i
+        INNER JOIN index_quote q ON i.index_code = q.index_code
+        WHERE i.index_code = #{indexCode}
+        ORDER BY q.quote_time DESC
+        LIMIT 1
+    </select>
+
+</mapper>

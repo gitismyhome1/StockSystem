@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stock.modules.stock.mapper.SectorQuoteMapper">
+
+    <select id="selectLatestSectorRanking" resultType="com.stock.modules.stock.vo.SectorQuoteVO">
+        SELECT
+            s.sector_code AS sectorCode,
+            s.sector_name AS sectorName,
+            s.sector_type AS sectorType,
+            q.current_point AS currentPoint,
+            q.change_percent AS changePercent,
+            q.change_point AS changePoint,
+            q.advance_stocks AS advanceStocks,
+            q.decline_stocks AS declineStocks,
+            q.limit_up_stocks AS limitUpStocks,
+            q.limit_down_stocks AS limitDownStocks,
+            q.turnover AS turnover,
+            q.leader_stock_name AS leaderStock,
+            q.leader_change_percent AS leaderChange,
+            CASE
+                WHEN q.change_percent > 0 THEN '红盘'
+                WHEN q.change_percent < 0 THEN '绿盘'
+                ELSE '平盘'
+            END AS marketStatus,
+            q.quote_time AS quoteTime
+        FROM sector_info s
+        INNER JOIN sector_quote q ON s.sector_code = q.sector_code
+        WHERE (q.sector_code, q.quote_time) IN (
+            SELECT sector_code, MAX(quote_time) FROM sector_quote GROUP BY sector_code
+        )
+        AND s.status = 1
+        ORDER BY q.change_percent DESC
+        <if test="limit != null and limit > 0">
+            LIMIT #{limit}
+        </if>
+    </select>
+
+</mapper>

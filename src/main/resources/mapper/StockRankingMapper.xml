@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stock.modules.stock.mapper.StockRankingMapper">
+
+    <select id="selectLatestRanking" resultType="com.stock.modules.stock.vo.StockRankingVO">
+        SELECT
+            r.rank_order AS rankOrder,
+            s.stock_code AS stockCode,
+            s.stock_name AS stockName,
+            r.current_price AS currentPrice,
+            r.change_percent AS changePercent,
+            (r.current_price * r.change_percent / 100) AS changePrice,
+            r.turnover AS turnover,
+            r.turnover_rate AS turnoverRate,
+            s.industry AS industry,
+            r.limit_up_times AS limitUpTimes,
+            r.quote_time AS quoteTime
+        FROM stock_ranking r
+        INNER JOIN stock_info s ON r.stock_code = s.stock_code
+        WHERE r.rank_type = #{rankType}
+        AND (r.rank_type, r.quote_time) IN (
+            SELECT rank_type, MAX(quote_time) FROM stock_ranking GROUP BY rank_type
+        )
+        ORDER BY r.rank_order ASC
+        <if test="limit != null and limit > 0">
+            LIMIT #{limit}
+        </if>
+    </select>
+
+</mapper>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stock.modules.news.mapper.NewsEventMapper">
+
+    <resultMap id="BaseResultMap" type="com.stock.modules.news.entity.NewsEvent">
+        <id property="id" column="id"/>
+        <result property="source" column="source"/>
+        <result property="title" column="title"/>
+        <result property="subject" column="subject"/>
+        <result property="event" column="event"/>
+        <result property="eventCreatedAt" column="event_created_at"/>
+        <result property="duration" column="duration"/>
+        <result property="scale" column="scale"/>
+        <result property="reason" column="reason"/>
+        <result property="effect" column="effect"/>
+        <result property="newsAttr" column="news_attr"/>
+        <result property="webUrl" column="web_url"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, source, title, subject, event, event_created_at, duration, scale,
+        reason, effect, news_attr, web_url, create_time, update_time
+    </sql>
+
+    <select id="selectNewsPage" resultMap="BaseResultMap">
+        SELECT
+        <include refid="BaseColumns"/>
+        FROM news_event
+        <where>
+            <if test="source != null and source != ''">
+                AND source = #{source}
+            </if>
+            <if test="newsAttr != null and newsAttr != ''">
+                AND news_attr = #{newsAttr}
+            </if>
+            <if test="startTime != null">
+                AND event_created_at &gt;= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND event_created_at &lt;= #{endTime}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (title LIKE CONCAT('%', #{keyword}, '%')
+                OR event LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY event_created_at DESC
+    </select>
+
+    <select id="countByAttr" resultType="java.util.Map">
+        SELECT news_attr AS attr, COUNT(*) AS cnt
+        FROM news_event
+        <where>
+            <if test="startTime != null">
+                AND event_created_at &gt;= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND event_created_at &lt;= #{endTime}
+            </if>
+        </where>
+        GROUP BY news_attr
+    </select>
+
+    <select id="countBySubject" resultType="java.util.Map">
+        SELECT IFNULL(subject, '其他') AS subject, news_attr AS attr, COUNT(*) AS cnt
+        FROM news_event
+        <where>
+            <if test="newsAttr != null and newsAttr != ''">
+                AND news_attr = #{newsAttr}
+            </if>
+            <if test="startTime != null">
+                AND event_created_at &gt;= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND event_created_at &lt;= #{endTime}
+            </if>
+        </where>
+        GROUP BY subject, news_attr
+        ORDER BY subject
+    </select>
+
+    <select id="trendBySubject" resultType="java.util.Map">
+        SELECT IFNULL(subject, '其他') AS subject,
+        SUM(CASE WHEN news_attr = '利好' THEN 1 ELSE 0 END) AS positive,
+        SUM(CASE WHEN news_attr = '利空' THEN 1 ELSE 0 END) AS negative,
+        SUM(CASE WHEN news_attr = '无属性' OR news_attr IS NULL THEN 1 ELSE 0 END) AS neutral
+        FROM news_event
+        <where>
+            <if test="startTime != null">
+                AND event_created_at &gt;= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND event_created_at &lt;= #{endTime}
+            </if>
+        </where>
+        GROUP BY subject
+        ORDER BY subject
+    </select>
+
+    <select id="countByDate" resultType="java.util.Map">
+        SELECT DATE_FORMAT(event_created_at, '%Y-%m-%d') AS date_str,
+        news_attr AS attr,
+        COUNT(*) AS cnt
+        FROM news_event
+        <where>
+            <if test="newsAttr != null and newsAttr != ''">
+                AND news_attr = #{newsAttr}
+            </if>
+            <if test="startTime != null">
+                AND event_created_at &gt;= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND event_created_at &lt;= #{endTime}
+            </if>
+        </where>
+        GROUP BY date_str, news_attr
+        ORDER BY date_str
+    </select>
+
+</mapper>

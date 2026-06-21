@@ -1,0 +1,45 @@
+src/main/java/com/stock/modules/stock/vo/SectorQuoteVO.java
+  s_395d6edb7a51bc::t_ed43c440846637 65-185
+src/main/java/com/stock/modules/news/dto/request/NewsQueryRequest.java
+  s_395d6edb7a51bc::t_805d1b38c7713d 5,28-39,52-59
+src/main/java/com/stock/common/result/PageResult.java
+  s_395d6edb7a51bc::t_bbcea84c5e0df4 28-31
+src/main/java/com/stock/modules/news/controller/NewsEventController.java
+  s_395d6edb7a51bc::t_aabf77ecededa5 35-38,93,96
+src/main/java/com/stock/modules/news/vo/NewsOverviewVO.java
+  s_395d6edb7a51bc::t_25006d74188322 39-86,99-138,140
+src/main/java/com/stock/modules/stock/dto/request/StockRankingRequest.java
+  s_395d6edb7a51bc::t_9a659c939a6c00 25-41
+src/main/java/com/stock/modules/stock/mock/MockDataFactory.java
+  s_395d6edb7a51bc::t_4cf188e2356c53 174
+  s_395d6edb7a51bc::t_1a3f135ae026c2 141
+src/main/java/com/stock/modules/news/service/impl/NewsEventServiceImpl.java
+  s_395d6edb7a51bc::t_6e5446b5b0c961 14-15,33-34,38-42,54-56,183,195,210
+pom.xml
+  s_395d6edb7a51bc::t_f52c33bda7f7a5 124-128,130
+  s_395d6edb7a51bc::t_c0d1ccbf65e8d4 129
+src/main/java/com/stock/modules/stock/vo/StockRankingVO.java
+  s_395d6edb7a51bc::t_a336d3dddac71c 55-143
+src/main/java/com/stock/modules/stock/config/MockProperties.java
+  s_395d6edb7a51bc::t_f10e200c419595 22-30
+src/main/java/com/stock/modules/stock/vo/IndexQuoteVO.java
+  s_395d6edb7a51bc::t_d28bc5dc81d71f 55-143
+src/main/java/com/stock/modules/news/mapper/NewsEventMapper.java
+  s_395d6edb7a51bc::t_d959bc11f8aaab 4,6,8-11,15-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.10",
+  "base_commit_sha": "a89c5d488ae359a34248119715a0729a5fc0b448",
+  "prompts": {},
+  "sessions": {
+    "s_395d6edb7a51bc": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_115c6c53affeTR66SBiVD1B4J8",
+        "model": "unknown"
+      },
+      "human_author": "gitismyhome1 <634781448@qq.com>"
+    }
+  }
+}
